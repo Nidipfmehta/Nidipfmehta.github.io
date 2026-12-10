@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nidip Mehta · Data Science & ML</title>
+  <meta name="description" content="Nidip Mehta – final-year dual-degree student (B.E. Computer Science, GTU; B.S. Data Science, IIT Madras) building machine learning and deep learning models." />
+  <meta name="author" content="Nidip Mehta" />
+  <meta property="og:title" content="Nidip Mehta · Data Science & ML" />
+  <meta property="og:description" content="Portfolio of Nidip Mehta – ML, deep learning and data science projects." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nidipfmehta.github.io/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314b8a6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='28' fill='%230b1220'%3ENM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.5 4.5-1.5 7.8-5.8 7.8-10.8C23.4 5.6 18.3.5 12 .5z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></symbol>
+    <symbol id="i-kaggle" viewBox="0 0 24 24"><path fill="currentColor" d="M18.8 23.6c0 .3-.1.4-.4.4h-3.1c-.2 0-.4-.1-.5-.3l-5-6.4-1.4 1.4v5c0 .2-.1.3-.4.3H5.6c-.2 0-.4-.1-.4-.3V.4c0-.3.1-.4.4-.4H8c.2 0 .4.1.4.4v14.3l6.1-6.2c.2-.2.3-.2.5-.2h3.2c.1 0 .2 0 .3.2v.3l-6.4 6.2 6.7 8.3c0 .1.1.2 0 .3z"/></symbol>
+    <symbol id="i-leetcode" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 0a1.4 1.4 0 0 0-1 .4L7.2 6 3.5 10a5 5 0 0 0-1.3 2.3 5.2 5.2 0 0 0 0 2.1 5 5 0 0 0 1.4 2.6l4.3 4.4a5.5 5.5 0 0 0 7.8 0l2.6-2.6a1.4 1.4 0 0 0-2-2l-2.6 2.6a2.7 2.7 0 0 1-3.8 0l-4.3-4.4a2.5 2.5 0 0 1 0-3.6l3.8-4L14.5 2.4A1.4 1.4 0 0 0 13.5 0zm-2.6 13.3a1.4 1.4 0 1 0 0 2.8h9.6a1.4 1.4 0 1 0 0-2.8zM15.6 6.6a1.4 1.4 0 0 0-1 2.4l2.6 2.6a1.4 1.4 0 0 0 2-2l-2.6-2.6a1.4 1.4 0 0 0-1-.4z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zM22 6l-10 7L2 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="#top" class="nav__logo" aria-label="Home">NM<span>.</span></a>
+      <nav aria-label="Primary">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Switch to light theme" title="Toggle theme">
+          <svg class="icon icon--sun"><use href="#i-sun"/></svg>
+          <svg class="icon icon--moon"><use href="#i-moon"/></svg>
+        </button>
+        <button class="icon-btn nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text reveal">
+          <p class="eyebrow">Hi, I'm</p>
+          <h1 class="hero__name">Nidip Mehta</h1>
+          <p class="hero__role">Data Science &amp; Machine Learning</p>
+          <p class="hero__degrees">B.E. Computer Science (GTU) &nbsp;·&nbsp; B.S. Data Science (IIT Madras)</p>
+          <p class="hero__lead">
+            Final-year dual-degree student who builds machine learning and deep learning models across
+            8+ projects, from tabular ensembles to CNNs, U-Nets and GANs. Seeking an internship in
+            ML, deep learning, generative AI or data analytics.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="Nidip_Mehta_Resume.pdf" download>
+              <svg class="icon"><use href="#i-download"/></svg> Download Resume
+            </a>
+            <a class="btn btn--ghost" href="#projects">View Projects</a>
+          </div>
+          <ul class="socials" aria-label="Profiles">
+            <li><a href="https://github.com/Nidipfmehta" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a></li>
+            <li><a href="https://linkedin.com/in/nidip-mehta" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a></li>
+            <li><a href="https://www.kaggle.com/nidipmehta" target="_blank" rel="noopener" aria-label="Kaggle"><svg class="icon"><use href="#i-kaggle"/></svg></a></li>
+            <li><a href="https://leetcode.com/u/nidipmehta/" target="_blank" rel="noopener" aria-label="LeetCode"><svg class="icon"><use href="#i-leetcode"/></svg></a></li>
+            <li><a href="mailto:nfmehta1408@gmail.com" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a></li>
+          </ul>
+        </div>
+        <div class="hero__visual reveal">
+          <!-- To use a photo: replace the div below with <img class="avatar avatar--photo" src="photo.jpg" alt="Nidip Mehta" /> -->
+          <div class="avatar" role="img" aria-label="Nidip Mehta initials">NM</div>
+          <div class="hero__stats">
+            <div><strong>9</strong><span>Projects</span></div>
+            <div><strong>2</strong><span>Degrees</span></div>
+            <div><strong>7.58</strong><span>IITM CGPA</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="num">01.</span> About Me</h2>
+        <div class="about reveal">
+          <p>
+            I'm a final-year dual-degree student pursuing a <strong>B.E. in Computer Science</strong> at New LJ Institute of
+            Engineering and Technology, Ahmedabad (GTU) and a <strong>B.S. in Data Science and Applications</strong> at
+            <strong>IIT Madras</strong>.
+          </p>
+          <p>
+            I enjoy turning messy real-world data into working models. My work spans regression and ensembling on tabular data,
+            time-series classification of ECG signals, semantic segmentation with U-Nets, image super-resolution with conditional GANs,
+            and NLP. I'm looking for an internship in <strong>machine learning, deep learning, generative AI or data analytics</strong>
+            where I can deliver real-world impact.
+          </p>
+          <p>
+            I'm also keen to explore <strong>data security and cyber security</strong>. I built an encrypted CRM portal for a mutual
+            fund distributor using field-level AES-256-GCM encryption.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="num">02.</span> Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="card skill-card reveal">
+            <h3>Languages</h3>
+            <ul class="chips"><li>Python</li><li>Java</li><li>SQL</li><li>C/C++</li></ul>
+          </div>
+          <div class="card skill-card reveal">
+            <h3>Frameworks</h3>
+            <ul class="chips"><li>PyTorch</li><li>Django</li><li>Flask</li><li>Spring Boot</li></ul>
+          </div>
+          <div class="card skill-card reveal">
+            <h3>ML / DL</h3>
+            <ul class="chips"><li>Regression</li><li>Classification</li><li>Ensembling</li><li>CNNs</li><li>U-Net</li><li>GANs</li><li>Semantic Segmentation</li><li>Time-Series</li><li>NLP</li></ul>
+          </div>
+          <div class="card skill-card reveal">
+            <h3>Libraries / Tools</h3>
+            <ul class="chips"><li>NumPy</li><li>Pandas</li><li>Scikit-Learn</li><li>XGBoost</li><li>LightGBM</li><li>CatBoost</li><li>Matplotlib</li><li>Excel</li><li>REST API</li></ul>
+          </div>
+          <div class="card skill-card reveal">
+            <h3>Developer Tools</h3>
+            <ul class="chips"><li>Git</li><li>GitHub</li><li>AWS</li><li>Kaggle</li></ul>
+          </div>
+          <div class="card skill-card reveal">
+            <h3>Security</h3>
+            <ul class="chips"><li>AES-256-GCM field encryption</li><li>Encrypted backups</li><li>Audit logging</li><li>Role-based access control</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="num">03.</span> Projects</h2>
+
+        <h3 class="subhead reveal">Featured</h3>
+        <div class="projects projects--featured">
+          <article class="card project reveal">
+            <div class="project__top">
+              <span class="project__label">Full-stack · Security</span>
+              <span class="badge badge--muted"><svg class="icon icon--sm"><use href="#i-lock"/></svg> Private – available on request</span>
+            </div>
+            <h4>Secure Client Data CRM Portal</h4>
+            <p>
+              CRM for a mutual fund distributor. Client data stays on the distributor's PC (local SQLite, outbound-only connection).
+              A gateway server forwards encrypted traffic that it cannot decrypt, and KYC fields are encrypted with AES-256-GCM.
+            </p>
+            <ul class="tags"><li>Python</li><li>Django</li><li>SQLite</li><li>AES-256-GCM</li></ul>
+          </article>
+
+          <article class="card project reveal">
+            <div class="project__top">
+              <span class="project__label">Tabular ML · Ensembling</span>
+              <a class="project__link" href="https://www.kaggle.com/nidipmehta" target="_blank" rel="noopener"><svg class="icon icon--sm"><use href="#i-kaggle"/></svg> Kaggle</a>
+            </div>
+            <h4>Used Equipment Price Prediction – ML Pipeline</h4>
+            <p>
+              Regression pipeline that predicts auction prices. It uses leakage-safe target encoding, engineered depreciation and usage
+              features, and a blended 4-model ensemble validated with stratified cross-validation.
+            </p>
+            <ul class="tags"><li>Python</li><li>XGBoost</li><li>LightGBM</li><li>CatBoost</li><li>Scikit-Learn</li></ul>
+          </article>
+
+          <article class="card project reveal">
+            <div class="project__top">
+              <span class="project__label">Computer Vision · Segmentation</span>
+              <a class="project__link" href="https://www.kaggle.com/nidipmehta" target="_blank" rel="noopener"><svg class="icon icon--sm"><use href="#i-kaggle"/></svg> Kaggle</a>
+            </div>
+            <h4>Industrial Parts Semantic Segmentation</h4>
+            <p>
+              Pixel-level segmentation of cluttered 384×384 workbench images into six fastener classes (nuts, washers, bolts, bearings,
+              springs, o-rings) for robotic sorting. Evaluated on mean Dice with run-length-encoded masks.
+            </p>
+            <ul class="tags"><li>Python</li><li>PyTorch</li><li>U-Net</li></ul>
+          </article>
+
+          <article class="card project reveal">
+            <div class="project__top">
+              <span class="project__label">Generative AI · GANs</span>
+              <a class="project__link" href="https://www.kaggle.com/nidipmehta" target="_blank" rel="noopener"><svg class="icon icon--sm"><use href="#i-kaggle"/></svg> Kaggle</a>
+            </div>
+            <h4>Plant Leaf Super-Resolution – Conditional GAN</h4>
+            <p>
+              cGAN trained from scratch, with no pre-trained weights, to denoise and 4× upscale degraded 32×32 crop-leaf images to
+              128×128 in one step. It recovers disease textures while staying pixel-faithful under an MAE metric.
+            </p>
+            <ul class="tags"><li>Python</li><li>PyTorch</li><li>GANs</li></ul>
+          </article>
+        </div>
+
+        <h3 class="subhead reveal">More projects</h3>
+        <div class="projects projects--more">
+          <article class="card project project--sm reveal">
+            <div class="project__top">
+              <span class="project__label">Time-Series · Healthcare</span>
+              <a class="project__link" href="https://www.kaggle.com/nidipmehta" target="_blank" rel="noopener" aria-label="ECG project on Kaggle"><svg class="icon icon--sm"><use href="#i-ext"/></svg></a>
+            </div>
+            <h4>ECG Heartbeat Arrhythmia Classification</h4>
+            <p>Multi-class 1D-CNN that labels single heartbeats from raw hospital ECG segments into four arrhythmia categories. Optimised for macro F1, so rare rhythm classes count equally.</p>
+            <ul class="tags"><li>PyTorch</li><li>1D-CNN</li></ul>
+          </article>
+
+          <article class="card project project--sm reveal">
+            <div class="project__top">
+              <span class="project__label">Computer Vision · Healthcare</span>
+              <a class="project__link" href="https://www.kaggle.com/nidipmehta" target="_blank" rel="noopener" aria-label="Chest X-Ray project on Kaggle"><svg class="icon icon--sm"><use href="#i-ext"/></svg></a>
+            </div>
+            <h4>Chest X-Ray Thoracic Pathology Classification</h4>
+            <p>Classifier for 20 thoracic pathology classes. It handles severe class imbalance and an asymmetric clinical cost metric that penalises missed diagnoses 5× more than false alarms.</p>
+            <ul class="tags"><li>Deep Learning</li><li>Computer Vision</li></ul>
+          </article>
+
+          <article class="card project project--sm reveal">
+            <div class="project__top">
+              <span class="project__label">Hackathon · Geospatial</span>
+            </div>
+            <h4>Solar Power Generation Model</h4>
+            <p>Location-aware model that geocodes a place name, computes the sun's position and finds the best panel angle for peak output. It also gives the power generated at any tilt, using data the team gathered and cleaned.</p>
+            <ul class="tags"><li>Python</li><li>Pandas</li><li>Geocoding</li></ul>
+          </article>
+
+          <article class="card project project--sm reveal">
+            <div class="project__top">
+              <span class="project__label">NLP</span>
+              <a class="project__link" href="https://www.kaggle.com/nidipmehta" target="_blank" rel="noopener" aria-label="Sentiment project on Kaggle"><svg class="icon icon--sm"><use href="#i-ext"/></svg></a>
+            </div>
+            <h4>Movie Review Sentiment Analysis</h4>
+            <p>Text classification pipeline that predicts the sentiment of movie reviews from raw review text.</p>
+            <ul class="tags"><li>Scikit-Learn</li><li>NLP</li></ul>
+          </article>
+
+          <article class="card project project--sm reveal">
+            <div class="project__top">
+              <span class="project__label">Regression</span>
+              <a class="project__link" href="https://www.kaggle.com/nidipmehta" target="_blank" rel="noopener" aria-label="Taxi fare project on Kaggle"><svg class="icon icon--sm"><use href="#i-ext"/></svg></a>
+            </div>
+            <h4>Taxi Fare Prediction</h4>
+            <p>Regression model that estimates the total fare of a taxi ride from distance, passenger count, vendor and pickup/drop-off timestamps. Evaluated on R².</p>
+            <ul class="tags"><li>Pandas</li><li>Scikit-Learn</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" id="education">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="num">04.</span> Education</h2>
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <div class="card">
+              <div class="timeline__head">
+                <h3>Indian Institute of Technology Madras</h3>
+                <span class="badge">CGPA 7.58</span>
+              </div>
+              <p class="timeline__sub">Bachelor of Science in Data Science and Applications</p>
+              <p class="timeline__date">May 2023 – Present</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <div class="card">
+              <div class="timeline__head">
+                <h3>New LJ Institute of Engineering and Technology, Ahmedabad</h3>
+                <span class="badge">CPI 8.39</span>
+              </div>
+              <p class="timeline__sub">Bachelor of Engineering in Computer Science (GTU)</p>
+              <p class="timeline__date">Aug 2023 – Present</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <div class="card">
+              <div class="timeline__head">
+                <h3>Kameshwar Vidhya Mandir, Ahmedabad</h3>
+                <span class="badge">78.87 %ile · JEE 84.92</span>
+              </div>
+              <p class="timeline__sub">Higher Secondary Certificate (HSC)</p>
+              <p class="timeline__date">2023</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- MENTORSHIP + CERTIFICATIONS -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="num">05.</span> Mentorship &amp; Certifications</h2>
+        <div class="card mentor reveal">
+          <div>
+            <p class="eyebrow">Mentorship &amp; Guidance · Jun 2024 – Present</p>
+            <h3>Radib Kar</h3>
+            <p class="mentor__role">Ex-SDE II (Amazon) · Ex-SDE 3 (Flipkart) · Senior Software Engineer (Rippling)</p>
+            <p>Mentorship on system design, distributed systems and production-grade backend development practices.</p>
+          </div>
+        </div>
+        <div class="certs">
+          <div class="card cert reveal">
+            <span class="cert__tag">Certification</span>
+            <h3>NISM Series V-D: Mutual Fund &amp; SIF Distributors</h3>
+            <p class="cert__org">NISM</p>
+            <p>Certification for distributing mutual funds and SIFs under NISM standards. Exploring derivatives (futures and options), spreads, and MF/SIF-related schemes.</p>
+          </div>
+          <div class="card cert reveal">
+            <span class="cert__tag">Program · May 2023</span>
+            <h3>43rd National Summer Camp – Entrepreneurial Adventures for Youth</h3>
+            <p class="cert__org">Entrepreneurship Development Institute of India, Ahmedabad</p>
+            <p>10-day participation.</p>
+          </div>
+          <div class="card cert reveal">
+            <span class="cert__tag">Training · 2023</span>
+            <h3>Intermediate Excel</h3>
+            <p class="cert__org">with Ajay Parmar</p>
+            <p>Completed intermediate-level Excel training.</p>
+          </div>
+          <div class="card cert reveal">
+            <span class="cert__tag">Course · 2018</span>
+            <h3>Robotrix India Robotics Course</h3>
+            <p class="cert__org">Robotrix India</p>
+            <p>Core robotics course to intermediate level, and took part in a National Level Robotics Competition.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact card reveal">
+          <h2 class="section__title section__title--center"><span class="num">06.</span> Get In Touch</h2>
+          <p>
+            I'm currently looking for internships in machine learning, deep learning, generative AI and data analytics.
+            Whether you have an opportunity or just want to connect, my inbox is open.
+          </p>
+          <a class="btn btn--primary btn--lg" href="mailto:nfmehta1408@gmail.com">
+            <svg class="icon"><use href="#i-mail"/></svg> nfmehta1408@gmail.com
+          </a>
+          <ul class="contact__links">
+            <li><a href="https://linkedin.com/in/nidip-mehta" target="_blank" rel="noopener"><svg class="icon"><use href="#i-linkedin"/></svg> LinkedIn</a></li>
+            <li><a href="https://github.com/Nidipfmehta" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg> GitHub</a></li>
+            <li><a href="https://www.kaggle.com/nidipmehta" target="_blank" rel="noopener"><svg class="icon"><use href="#i-kaggle"/></svg> Kaggle</a></li>
+            <li><a href="https://leetcode.com/u/nidipmehta/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-leetcode"/></svg> LeetCode</a></li>
+            <li><a href="Nidip_Mehta_Resume.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#i-download"/></svg> Resume (PDF)</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> Nidip Mehta · Built with HTML, CSS &amp; JS · Hosted on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
